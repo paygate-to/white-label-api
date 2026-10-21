@@ -14,6 +14,14 @@ async function handleRequest(request) {
   if (url.pathname.includes('wallet.php')) {
     url.pathname = url.pathname.replace('/wallet.php', '/custom-affiliate.php');
   }
+
+  // Affiliate wallets pay out to two wallets (the merchant's and yours), so their minimums and blockchain fees are higher than the default ones.
+  // Serve the affiliate minimums and fees so plugins and tools show and enforce the right amounts; a payment below the affiliate minimum would get stuck.
+  if (url.pathname.endsWith('/info.php')) {
+    url.pathname = url.pathname.replace(/\/info\.php$/, '/aff-info.php');
+  } else if (url.pathname.endsWith('/fees.php')) {
+    url.pathname = url.pathname.replace(/\/fees\.php$/, '/aff-fees.php');
+  }
   
   if (url.pathname.includes('swap.php')) {
     url.pathname = url.pathname.replace('/swap.php', '/aff-swap.php');

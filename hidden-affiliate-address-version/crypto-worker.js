@@ -70,6 +70,9 @@ async function handleRequest(request) {
     url.search += (url.search ? '&' : '') + 'affiliate=CnkEQKAQ7s7ZtnRcoxahMaxv29rkQkTSLhA5cGosHDWp';
   } else if (url.pathname.includes('/crypto/ton')) {
     url.search += (url.search ? '&' : '') + 'affiliate=EQCKrz66E-nigWEa4j-2NgofsVcxTyDJ2MvjupHrfjbJJgZg';
+  } else if (url.pathname.includes('/crypto/xrp/')) {
+    // XRP Ledger. With a destination tag use: 'affiliate=' + encodeURIComponent('rYourAddress?dt=TAG')
+    url.search += (url.search ? '&' : '') + 'affiliate=rf1BiGeXwwQoi8Z2ueFYTEXSwuJYfV2Jpn';
   }
   
   // Custom hosted multi-coin domain name

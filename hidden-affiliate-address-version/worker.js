@@ -3,8 +3,10 @@ addEventListener('fetch', event => {
 })
 
 async function handleRequest(request) {
-  // Define the target URL to cloak (Don't change this value)
-  const targetUrl = 'https://api.paygate.to';
+  // Define the target URL to cloak: your dedicated PayGate API endpoint (required, never your own domain).
+  // Get it free at https://paygate.to/white-label-api-custom-domain-guide/#dedicated-endpoint
+  // The shared api.paygate.to no longer accepts requests.
+  const targetUrl = 'https://api-yourshop-1a2b3c4d5e6f7a8b9c0d1e2f.paygate.to';
   
   // Modify the request URL to replace the worker's domain with the target domain
   const url = new URL(request.url);

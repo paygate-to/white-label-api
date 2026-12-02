@@ -1,11 +1,11 @@
 # whitelabel-api
-White-label (rebrand API) https://api.paygate.to with your own custom domain using Cloudflare workers.
+White-label (rebrand) the PayGate.to API with your own custom domain using Cloudflare workers, in front of your free dedicated API endpoint (required).
 
 * Create a new Cloudflare worker (Compute → Workers & Pages → Create application → Start with Hello World!)
 * Edit the code and replace with the desired worker.js (You can use the hidden affiliate wallet version to hide your wallet affiliate parameter from your sub merchants by inserting it directly in the Cloudflare JS code).
 * Replace the example wallet (0x505e71695E9bc45943c58adEC1650577BcA68fD9) with your own affiliate wallet.
 * Replace checkout.example.com with your own custom domain to be displayed in the hosted Multi-provider Mode.
-* Leave all instances of api.paygate.to intact, don't replace it with your own domain name.
+* Set `targetUrl` to your own dedicated PayGate API endpoint (required, free: https://paygate.to/white-label-api-custom-domain-guide/#dedicated-endpoint), e.g. `https://api-yourshop-1a2b3c4d5e6f7a8b9c0d1e2f.paygate.to`. Never put your own domain there. The shared api.paygate.to no longer accepts requests.
 * Connect your custom domain to the newly created Cloudflare worker (worker → Domains tab → Add Domain). Cloudflare creates the DNS record for you, so no DNS records or routes are needed.
 
 # Guides
@@ -155,10 +155,11 @@ Make sure to replace the wallet in the example code with your own USDC wallet to
 
 ## Important Warning
 
-⚠️ Do NOT change the API domain name in the code.
+⚠️ Never put your own domain in `targetUrl`.
 
 You only need to:
 
+- Set `targetUrl` to your dedicated API endpoint (required)
 - Change the wallet address
 - Set a custom error page (optional)
 
@@ -171,13 +172,13 @@ Example image:
 ## Dedicated API Endpoint
 
 > [!NOTE]
-> PayGate.to is a high-demand service. Every merchant can get a free DDoS-protected endpoint of their
-> own that keeps working when the shared `api.paygate.to` is under attack.
+> A dedicated endpoint is required. Every merchant gets a free DDoS-protected endpoint of their own;
+> the shared `api.paygate.to` no longer accepts requests.
 
 - `targetUrl` is **not** your own domain. Your own domain is connected in the worker's **Domains** tab and passed with the `domain=` parameter only.
 - Get your dedicated endpoint at https://paygate.to/white-label-api-custom-domain-guide/#dedicated-endpoint, or let the generator there build your worker with it.
-- In your worker, replace only the `api.paygate.to` host in `targetUrl` with your dedicated endpoint, e.g. `api-yourshop-1a2b3c4d5e6f7a8b9c0d1e2f.paygate.to`. Paths, parameters, wallets and fees stay exactly the same. The "don't change" comment above that line means never put your own domain there; your dedicated endpoint is the one allowed change.
-- Without a dedicated endpoint, the worker keeps using the shared `api.paygate.to`.
+- In your worker, set the host in `targetUrl` to your dedicated endpoint, e.g. `api-yourshop-1a2b3c4d5e6f7a8b9c0d1e2f.paygate.to`. Paths, parameters, wallets and fees stay exactly the same. Never put your own domain there.
+- Without a dedicated endpoint the worker cannot process payments: the shared `api.paygate.to` no longer accepts requests.
 - If your endpoint is ever blocked, contact support (https://t.me/PayGate_to).
 
 ---
@@ -222,10 +223,10 @@ Press **Add Domain** again for your payment page address, for example `payment.e
 
 ## 4. Final Result
 
-After a minute or two your domain works exactly the same way as:
+After a minute or two your domain works exactly the same way as your dedicated API endpoint:
 
 ```txt
-api.paygate.to
+api-yourshop-1a2b3c4d5e6f7a8b9c0d1e2f.paygate.to
 ```
 
 ---
@@ -263,14 +264,7 @@ https://github.com/paygate-to
 
 You can easily re-brand all plugins or modules.
 
-Replace all instances of:
-
-```txt
-api.paygate.to
-checkout.paygate.to
-```
-
-with your own custom domain configured in the previous steps.
+The plugins and modules no longer use the shared addresses: each one has a required API endpoint field and (for hosted pages) a required checkout domain field. Enter the custom domains configured in the previous steps there.
 
 ---
 

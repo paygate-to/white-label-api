@@ -7,6 +7,7 @@ White-label (rebrand) the PayGate.to API with your own custom domain using Cloud
 * Replace checkout.example.com with your own custom domain to be displayed in the hosted Multi-provider Mode.
 * Set `targetUrl` to your own dedicated PayGate API endpoint (required, free: https://paygate.to/white-label-api-custom-domain-guide/#dedicated-endpoint), e.g. `https://api-yourshop-1a2b3c4d5e6f7a8b9c0d1e2f.paygate.to`. Never put your own domain there. The shared api.paygate.to no longer accepts requests.
 * Connect your custom domain to the newly created Cloudflare worker (worker → Domains tab → Add Domain). Cloudflare creates the DNS record for you, so no DNS records or routes are needed.
+* No domain name? Use the free `workers.dev` address of your worker as your checkout domain instead: see [No Domain Name? Use Your Free workers.dev Address](#no-domain-name-use-your-free-workersdev-address).
 
 # Guides
 * For more information visit: https://paygate.to/affiliate-white-label/
@@ -44,6 +45,38 @@ You need to complete 4 steps:
 
 Affiliate program:
 https://paygate.to/affiliate-white-label/
+
+---
+
+# No Domain Name? Use Your Free workers.dev Address
+
+You don't need to buy a domain name or have a website. Every Cloudflare worker gets a free address that ends in `.workers.dev`, for example `paygate-api.your-subdomain.workers.dev`. Use it as your checkout domain: your customers pay on that address, and your dedicated endpoint stays hidden behind your worker.
+
+Step-by-step guide with screenshots: https://paygate.to/white-label-api-custom-domain-guide/#no-domain
+
+![Without a domain name: customer, free workers.dev worker, hidden dedicated endpoint](https://raw.githubusercontent.com/paygate-to/site-mirror/refs/heads/main/white-label-api-custom-domain-guide/no-domain-00-how-it-works.png)
+
+1. Get your free dedicated API endpoint: https://paygate.to/white-label-api-custom-domain-guide/#dedicated-endpoint
+2. Create a free Cloudflare account. If Cloudflare suggests adding a domain, skip it.
+3. Open the worker generator (https://paygate.to/white-label-api-custom-domain-guide/#generate-no-domain), choose **I don't own a domain name**, paste your endpoint and press **Generate my worker.js**. The generated code uses your worker's own address automatically:
+
+```js
+url.search += (url.search ? '&' : '') + 'domain=' + new URL(request.url).hostname;
+```
+
+   Using a worker file from this repository instead? Set `targetUrl` to your dedicated endpoint and replace `'domain=checkout.example.com'` with `'domain=' + new URL(request.url).hostname`.
+
+4. Create the worker (**Compute → Workers & Pages → Create application → Start with Hello World!**). The worker name becomes the start of your free address, so choose something neutral, for example `paygate-api`. Press **Deploy**, then **Edit code**, paste your code and press **Deploy** again.
+
+![The worker name becomes your free address](https://raw.githubusercontent.com/paygate-to/site-mirror/refs/heads/main/white-label-api-custom-domain-guide/no-domain-04-name.jpg)
+
+5. Open the worker's **Domains** tab. Under **Worker URL**, the **Production** address ending in `.workers.dev` is your free address. Keep its switch on.
+
+![The Production workers.dev address in the worker's Domains tab](https://raw.githubusercontent.com/paygate-to/site-mirror/refs/heads/main/white-label-api-custom-domain-guide/no-domain-05-worker-url.jpg)
+
+6. Enter the workers.dev address (without `https://`) as the checkout domain (**Custom Domain**) in your PayGate plugin or on the payment link generator, and your dedicated endpoint as the API domain.
+
+Never enter your dedicated endpoint as your checkout domain: your customers would see it, and an exposed endpoint can be targeted and blocked. When you buy a domain later, connect it in the same worker's **Domains** tab (**Add Domain**); the generated code works on any address you connect.
 
 ---
 
